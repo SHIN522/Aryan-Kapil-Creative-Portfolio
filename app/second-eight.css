@@ -1,0 +1,247 @@
+/* ============================================
+   TOP RULER CANVAS
+   ============================================ */
+#site-ruler {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  z-index: 9998;
+  pointer-events: none;
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.15);
+  background: rgba(8, 8, 12, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+#site-ruler canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================
+   CURSOR CROSSHAIRS & DYNAMIC COORDINATE PILL
+   ============================================ */
+#cursor-crosshair-x,
+#cursor-crosshair-y {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9997;
+  mix-blend-mode: difference;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+#cursor-crosshair-x {
+  width: 100vw;
+  height: 0.5px;
+  left: 0;
+  top: 0;
+}
+
+#cursor-crosshair-y {
+  width: 0.5px;
+  height: 100vh;
+  top: 0;
+  left: 0;
+}
+
+#cursor-number {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: #4bc642;
+  letter-spacing: 0.05em;
+  mix-blend-mode: difference;
+  white-space: nowrap;
+}
+
+/* ============================================
+   LIQUID GLASS DOCK
+   ============================================ */
+:root {
+  --se2-glass-bg: rgba(20, 20, 26, 0.65);
+  --se2-glass-border: rgba(255, 255, 255, 0.18);
+  --se2-glass-shadow: rgba(0, 0, 0, 0.6);
+  --se2-glare-color: rgba(255, 255, 255, 0.22);
+  --se2-pill-bg: rgba(255, 255, 255, 0.16);
+  --se2-icon-color: rgba(255, 255, 255, 0.75);
+  --se2-icon-active: #ffffff;
+  --se2-divider: rgba(255, 255, 255, 0.15);
+}
+
+body.light-mode {
+  --se2-glass-bg: rgba(255, 255, 255, 0.65);
+  --se2-glass-border: rgba(0, 0, 0, 0.12);
+  --se2-glass-shadow: rgba(0, 0, 0, 0.15);
+  --se2-glare-color: rgba(255, 255, 255, 0.9);
+  --se2-pill-bg: #ffffff;
+  --se2-icon-color: #333333;
+  --se2-icon-active: #000000;
+  --se2-divider: rgba(0, 0, 0, 0.12);
+}
+
+#se2-liquid-nav {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9995;
+}
+
+.liquid-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--se2-glass-bg);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  box-shadow: 0 24px 60px -15px var(--se2-glass-shadow),
+              inset 0 0 0 1px var(--se2-glass-border);
+}
+
+.liquid-glare-container {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.liquid-glare {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(circle 90px at var(--x, 50%) var(--y, 50%), var(--se2-glare-color) 0%, transparent 100%);
+}
+
+.liquid-nav:hover .liquid-glare {
+  opacity: 1;
+}
+
+.nav-items {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  z-index: 2;
+}
+
+.active-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 38px;
+  background: var(--se2-pill-bg);
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25), inset 0 1px 1px rgba(255,255,255,0.2);
+  transition: transform 0.45s cubic-bezier(0.34, 1.2, 0.64, 1),
+              width 0.45s cubic-bezier(0.34, 1.2, 0.64, 1);
+  z-index: 1;
+}
+
+.liquid-nav-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--se2-icon-color);
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  z-index: 2;
+  cursor: pointer;
+  transition: color 0.25s ease;
+  white-space: nowrap;
+}
+
+.liquid-nav-btn:hover {
+  color: var(--se2-icon-active);
+}
+
+.liquid-nav-btn.active {
+  color: var(--se2-icon-active);
+  font-weight: bold;
+}
+
+.brand-btn {
+  gap: 8px;
+}
+
+.brand-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c02b21;
+  box-shadow: 0 0 8px #c02b21;
+}
+
+.liquid-nav .divider {
+  width: 1px;
+  height: 18px;
+  background: var(--se2-divider);
+  margin: 0 4px;
+}
+
+.theme-btn {
+  background: transparent;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--se2-icon-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.theme-btn:hover {
+  color: var(--se2-icon-active);
+}
+
+.theme-icon-wrapper {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.theme-icon-wrapper svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.2, 0.64, 1), opacity 0.3s ease;
+}
+
+.sun { opacity: 0; transform: rotate(-90deg) scale(0); }
+.moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+body.light-mode .sun { opacity: 1; transform: rotate(0deg) scale(1); }
+body.light-mode .moon { opacity: 0; transform: rotate(90deg) scale(0); }
+
+/* ============================================
+   PROGRESSIVE BOTTOM BLUR
+   ============================================ */
+#scroll-blur {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  pointer-events: none;
+  z-index: 9990;
+  mask-image: linear-gradient(to bottom, transparent, black);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}

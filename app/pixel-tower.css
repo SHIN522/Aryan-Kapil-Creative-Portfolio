@@ -1,0 +1,539 @@
+/* ============================================
+   PIXEL KNIGHT TOWER - SCROLLYTELLING JOURNEY
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Mono:wght@400;500;600&family=Anton&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --px-gold: #f6d265;
+  --px-red: #c02b21;
+  --px-cyan: #00f2fe;
+  --px-purple: #a855f7;
+  --px-bg: #06060c;
+  --px-card-bg: rgba(12, 12, 20, 0.92);
+  --px-border: rgba(255, 255, 255, 0.18);
+}
+
+/* Scroll Container */
+.tower-scroll-container {
+  position: relative;
+  width: 100vw;
+  height: 480vh; /* 4.8 screen heights of smooth scroll journey */
+  background: var(--px-bg);
+  color: #ffffff;
+  font-family: 'Press Start 2P', monospace;
+}
+
+/* Sticky Viewport Stage */
+.tower-sticky-stage {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 60fps Pixel Canvas */
+.tower-pixel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  z-index: 1;
+}
+
+/* Retro CRT Overlays */
+.tower-crt-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.28) 50%
+  );
+  background-size: 100% 3px;
+  opacity: 0.65;
+}
+
+.tower-crt-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 11;
+  box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.85);
+}
+
+/* ============================================
+   TOP FLOATING HUD
+   ============================================ */
+.tower-top-hud {
+  position: absolute;
+  top: 24px;
+  left: clamp(16px, 4vw, 48px);
+  right: clamp(16px, 4vw, 48px);
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.hud-title-badge {
+  background: rgba(10, 10, 16, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 8px 14px;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  pointer-events: auto;
+}
+
+.hud-title-badge h1 {
+  font-size: 9px;
+  color: var(--px-gold);
+  margin: 0 0 4px;
+  letter-spacing: 0.06em;
+}
+
+.hud-title-badge p {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  letter-spacing: 0.1em;
+}
+
+.hud-controls-group {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.hud-btn {
+  background: rgba(10, 10, 16, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hud-btn:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* ============================================
+   FLOOR MILESTONE POPUPS (LEFT SIDE)
+   ============================================ */
+.floor-popup-container {
+  position: absolute;
+  left: clamp(20px, 5vw, 64px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(88vw, 420px);
+  z-index: 25;
+  pointer-events: none;
+}
+
+.floor-popup-card {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%) translateX(-30px);
+  opacity: 0;
+  pointer-events: none;
+  background: var(--px-card-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--px-border);
+  border-radius: 8px;
+  padding: 22px 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.floor-popup-card.active {
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.popup-tag {
+  display: inline-block;
+  font-size: 8px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  margin-bottom: 12px;
+  letter-spacing: 0.1em;
+  background: rgba(246, 210, 101, 0.12);
+  color: var(--px-gold);
+  border: 1px solid var(--px-gold);
+}
+
+.floor-popup-card.reel .popup-tag {
+  color: #ff5252;
+  border-color: #ff5252;
+  background: rgba(255, 82, 82, 0.15);
+}
+
+.floor-popup-card.design .popup-tag {
+  color: var(--px-cyan);
+  border-color: var(--px-cyan);
+  background: rgba(0, 242, 254, 0.15);
+}
+
+.popup-heading {
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 0 0 10px;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.popup-desc {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0 0 20px;
+}
+
+.popup-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  padding: 12px 18px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.25);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.popup-action-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+.floor-popup-card.reel .popup-action-btn {
+  background: #ff5252;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(255, 82, 82, 0.35);
+}
+
+.floor-popup-card.design .popup-action-btn {
+  background: var(--px-cyan);
+  color: #000000;
+  box-shadow: 0 4px 16px rgba(0, 242, 254, 0.35);
+}
+
+/* ============================================
+   RIGHT SIDE TOWER ELEVATOR TIMELINE
+   ============================================ */
+.tower-elevator-timeline {
+  position: absolute;
+  right: clamp(16px, 4vw, 48px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  pointer-events: auto;
+  transition: opacity 0.3s ease;
+}
+
+.timeline-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  opacity: 0.35;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.timeline-step:hover {
+  opacity: 0.8;
+  transform: translateX(-4px);
+}
+
+.timeline-step.active {
+  opacity: 1;
+  transform: translateX(-6px);
+}
+
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 2px;
+  background: #10101a;
+  transition: all 0.25s ease;
+}
+
+.timeline-step.active .timeline-dot {
+  background: var(--px-gold);
+  border-color: #ffffff;
+  box-shadow: 0 0 10px var(--px-gold);
+}
+
+.timeline-label {
+  font-size: 8px;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+}
+
+/* ============================================
+   BOTTOM SCROLL INDICATOR
+   ============================================ */
+.tower-scroll-guide {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  animation: bounceGuide 1.8s infinite ease-in-out;
+}
+
+.scroll-arrow {
+  font-size: 10px;
+  color: var(--px-gold);
+}
+
+@keyframes bounceGuide {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 6px); }
+}
+
+/* ============================================
+   SCROLL-DRIVEN SLIDING ABOUT ME SHEET (ACT 3)
+   ============================================ */
+.scroll-about-sheet {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: min(92svh, 840px);
+  z-index: 50;
+  background: linear-gradient(135deg, #07070a 0%, #0d0d12 100%);
+  border-top: 2px solid var(--px-red);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -25px 80px rgba(0, 0, 0, 0.9);
+  padding: clamp(36px, 6vw, 72px) clamp(24px, 6vw, 84px);
+  overflow-y: auto;
+  pointer-events: auto;
+  transition: transform 0.1s linear;
+}
+
+.scroll-about-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) 1fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Left Red Poster */
+.about-poster-box {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--px-red);
+  border-radius: 12px;
+  transform: rotate(3deg);
+  box-shadow: 18px 24px 0 rgba(255, 255, 255, 0.04);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.about-poster-box span {
+  font: clamp(44px, 6vw, 88px) / 0.76 'Anton', sans-serif;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.about-poster-box span.outline {
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+.about-poster-footer {
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Right Content */
+.about-sheet-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-sheet-eyebrow {
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0 0 12px;
+}
+
+.about-sheet-name {
+  font: clamp(48px, 6.5vw, 92px) / 0.85 'Anton', sans-serif;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+  color: #ffffff;
+}
+
+.about-sheet-role {
+  font: 13px 'DM Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 20px;
+}
+
+.about-sheet-bio {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 28px;
+}
+
+/* Contact Links */
+.about-sheet-contacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.contact-card-btn {
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  text-decoration: none;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.contact-card-btn:hover {
+  background: var(--px-red);
+  border-color: var(--px-red);
+}
+
+.contact-card-btn b {
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.contact-card-btn:hover b {
+  color: #ffffff;
+}
+
+.contact-card-btn span {
+  font: 12px 'DM Mono', monospace;
+}
+
+/* Bottom Controls */
+.about-sheet-controls {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 18px;
+}
+
+.about-sheet-controls button {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  padding: 0 0 6px;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.about-sheet-controls button:hover {
+  color: var(--px-red);
+}
+
+.back-top-btn {
+  margin-left: auto;
+  color: var(--px-gold) !important;
+}
+
+@media (max-width: 860px) {
+  .tower-top-hud {
+    top: 14px;
+  }
+  .tower-elevator-timeline {
+    display: none;
+  }
+  .floor-popup-container {
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+  .scroll-about-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .about-poster-box {
+    display: none;
+  }
+  .about-sheet-contacts {
+    grid-template-columns: 1fr;
+  }
+  .scroll-about-sheet {
+    padding: 32px 20px;
+    height: 94svh;
+  }
+}

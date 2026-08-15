@@ -1,0 +1,35 @@
+.spatial-right-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto;
+}
+
+.audio-toggle-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f4f4f5;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.2s ease;
+}
+
+.audio-toggle-pill:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+@media (max-width: 700px) {
+  .spatial-right-group {
+    gap: 8px;
+  }
+  .audio-toggle-pill {
+    font-size: 8px;
+    padding: 4px 8px;
+  }
+}

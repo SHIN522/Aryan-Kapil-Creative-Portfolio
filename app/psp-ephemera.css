@@ -1,0 +1,7 @@
+.psp-ephemera { position:absolute; inset:0; z-index:2; pointer-events:none; }
+.dice-asset,.cards-asset { position:absolute; display:block; object-fit:contain; filter:drop-shadow(0 18px 25px rgba(0,0,0,.42)); transition:transform .48s cubic-bezier(.2,.8,.2,1),filter .3s; }
+.dice-asset { left:calc(50% - 31vw); top:47%; width:clamp(86px,9vw,152px) !important; height:auto !important; max-width:152px; transform:rotate(-17deg); }
+.cards-asset { left:calc(50% + 23vw); top:21%; width:clamp(130px,15vw,245px); transform:rotate(15deg); }
+.showreel-page:hover .dice-asset { transform:translateY(-16px) rotate(8deg) scale(1.08); filter:drop-shadow(0 24px 28px rgba(0,0,0,.52)); }
+.showreel-page:hover .cards-asset { transform:translate(-12px,-9px) rotate(4deg) scale(1.05); filter:drop-shadow(0 24px 28px rgba(0,0,0,.52)); }
+@media(max-width:700px){.psp-ephemera{display:none}}

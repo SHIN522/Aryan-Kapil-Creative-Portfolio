@@ -1,0 +1,13 @@
+.ramen-page {
+  --cursor-x: var(--home-x, 50%);
+  --cursor-y: var(--home-y, 50%);
+  --cursor-rx: var(--home-rx, 0);
+  --cursor-ry: var(--home-ry, 0);
+}
+
+.ramen-page .cursor-field {
+  --cursor-x: var(--home-x, 50%);
+  --cursor-y: var(--home-y, 50%);
+  --cursor-rx: var(--home-rx, 0);
+  --cursor-ry: var(--home-ry, 0);
+}

@@ -1,1 +1,37 @@
-.flower-halftone{position:absolute;z-index:0;left:50%;top:49%;width:min(93vw,1300px);height:min(93vw,1300px);transform:translate(-50%,-50%);pointer-events:none;animation:flower-drift 18s ease-in-out infinite}.flower-halftone i{position:absolute;left:50%;top:50%;width:48%;height:30%;transform-origin:0 50%;border-radius:100% 0 100% 0;background-image:radial-gradient(circle,rgba(255,255,255,.96) 0 2px,transparent 2.8px);background-size:12px 12px;filter:drop-shadow(0 0 8px rgba(255,255,255,.18));opacity:.84}.flower-halftone i:nth-child(1){transform:rotate(-90deg) translateY(-50%)}.flower-halftone i:nth-child(2){transform:rotate(-18deg) translateY(-50%)}.flower-halftone i:nth-child(3){transform:rotate(54deg) translateY(-50%)}.flower-halftone i:nth-child(4){transform:rotate(126deg) translateY(-50%)}.flower-halftone i:nth-child(5){transform:rotate(198deg) translateY(-50%)}@keyframes flower-drift{0%,100%{transform:translate(-50%,-50%) rotate(-3deg) scale(1)}50%{transform:translate(-50%,-52%) rotate(5deg) scale(1.045)}}@media(max-width:700px){.flower-halftone{width:125vw;height:125vw}.flower-halftone i{background-size:9px 9px}}
+.flower-halftone {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 45%;
+  width: min(80vw, 900px);
+  height: min(80vw, 900px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.06;
+  animation: flower-drift 24s ease-in-out infinite;
+}
+.flower-halftone i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48%;
+  height: 30%;
+  transform-origin: 0 50%;
+  border-radius: 100% 0 100% 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0 1.5px, transparent 2px);
+  background-size: 14px 14px;
+}
+.flower-halftone i:nth-child(1) { transform: rotate(-90deg) translateY(-50%); }
+.flower-halftone i:nth-child(2) { transform: rotate(-18deg) translateY(-50%); }
+.flower-halftone i:nth-child(3) { transform: rotate(54deg) translateY(-50%); }
+.flower-halftone i:nth-child(4) { transform: rotate(126deg) translateY(-50%); }
+.flower-halftone i:nth-child(5) { transform: rotate(198deg) translateY(-50%); }
+@keyframes flower-drift {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-2deg) scale(1); }
+  50% { transform: translate(-50%, -52%) rotate(4deg) scale(1.02); }
+}
+@media (max-width: 700px) {
+  .flower-halftone {
+    display: none;
+  }
+}

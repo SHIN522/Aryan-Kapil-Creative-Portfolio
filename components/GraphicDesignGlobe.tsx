@@ -349,10 +349,16 @@ export default function GraphicDesignGlobe() {
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
 
+    // Prevent default touch scrolling and ensure immediate touch tracking
+    container.style.touchAction = "none";
+    renderer.domElement.style.touchAction = "none";
+
     const onPointerDown = (e: PointerEvent) => {
       isDragging = true;
       lastPointer = { x: e.clientX, y: e.clientY };
-      container.setPointerCapture(e.pointerId);
+      try {
+        container.setPointerCapture(e.pointerId);
+      } catch {}
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -363,8 +369,8 @@ export default function GraphicDesignGlobe() {
       if (isDragging) {
         const dx = e.clientX - lastPointer.x;
         const dy = e.clientY - lastPointer.y;
-        velX += dx * 0.00055;
-        velY += dy * 0.00055;
+        velX += dx * 0.00075;
+        velY += dy * 0.00075;
         lastPointer = { x: e.clientX, y: e.clientY };
       }
     };
@@ -374,6 +380,54 @@ export default function GraphicDesignGlobe() {
       try {
         container.releasePointerCapture(e.pointerId);
       } catch {}
+    };
+
+    // Dedicated Touch Listeners for Mobile Phones (100% reliable)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchMoved = false;
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        isDragging = true;
+        touchMoved = false;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        lastPointer = { x: touchStartX, y: touchStartY };
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!isDragging || e.touches.length !== 1) return;
+      if (e.cancelable) e.preventDefault();
+      const touch = e.touches[0];
+      const dx = touch.clientX - lastPointer.x;
+      const dy = touch.clientY - lastPointer.y;
+      if (Math.abs(touch.clientX - touchStartX) > 5 || Math.abs(touch.clientY - touchStartY) > 5) {
+        touchMoved = true;
+      }
+      velX += dx * 0.0022;
+      velY += dy * 0.0022;
+      lastPointer = { x: touch.clientX, y: touch.clientY };
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      isDragging = false;
+      if (!touchMoved && e.changedTouches.length === 1) {
+        const touch = e.changedTouches[0];
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((touch.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((touch.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const intersects = raycaster.intersectObjects(cardDataList.map((item) => item.mesh), false);
+        if (intersects.length > 0) {
+          const hitMesh = intersects[0].object as THREE.Mesh;
+          const index = cardDataList.findIndex((item) => item.mesh === hitMesh);
+          if (index !== -1) {
+            selectProjectCallback(cardDataList[index].project);
+          }
+        }
+      }
     };
 
     const onClick = () => {
@@ -389,6 +443,11 @@ export default function GraphicDesignGlobe() {
     container.addEventListener("pointermove", onPointerMove);
     container.addEventListener("pointerup", onPointerUp);
     container.addEventListener("click", onClick);
+
+    container.addEventListener("touchstart", onTouchStart, { passive: false });
+    container.addEventListener("touchmove", onTouchMove, { passive: false });
+    container.addEventListener("touchend", onTouchEnd, { passive: false });
+    container.addEventListener("touchcancel", onTouchEnd, { passive: false });
 
     let initialSpinVelocity = 0.042;
     const baseSteadySpeed = 0.0022;

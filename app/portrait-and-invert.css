@@ -1,11 +1,72 @@
-.portrait-polaroid { position:absolute; z-index:3; left:58%; top:20%; width:clamp(142px,13vw,218px); margin:0; padding:8px 8px 25px; background:#f1eee8; box-shadow:13px 19px 34px rgba(0,0,0,.4); transform:rotate(7deg); animation:polaroid-float 5s ease-in-out infinite; }
-.portrait-polaroid img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:58% 50%; filter:contrast(1.05) saturate(.8); }
-.portrait-polaroid figcaption { padding:8px 3px 0; color:#141116; font:8px 'DM Mono',monospace; letter-spacing:.1em; }
-.portrait-polaroid:hover { z-index:6; animation:mario-pop .42s steps(4,end) both; }
-@keyframes polaroid-float { 0%,100% { transform:translateY(0) rotate(7deg); } 50% { transform:translateY(-13px) rotate(4deg); } }
-@keyframes mario-pop { 0% { transform:translateY(0) rotate(7deg) scale(1); } 45% { transform:translateY(-36px) rotate(-2deg) scale(1.36); } 72% { transform:translateY(-20px) rotate(1deg) scale(1.25); } 100% { transform:translateY(-24px) rotate(0deg) scale(1.3); } }
-.invert-toggle { position:absolute; z-index:6; right:30px; bottom:31px; padding:7px 0; border-bottom:1px solid currentColor; font:10px 'DM Mono',monospace; letter-spacing:.12em; }
-.showreel-page.inverted { filter:invert(1); }
-.ramen-page.inverted { filter:invert(1); }
-.home-invert { bottom:31px; right:30px; }
-@media(max-width:700px){.portrait-polaroid{left:auto;right:20px;top:105px;width:110px}.portrait-polaroid figcaption{font-size:6px}.invert-toggle{right:20px;bottom:69px;font-size:8px}}
+.portrait-polaroid {
+  position: absolute;
+  z-index: 10;
+  right: 14%;
+  top: 18%;
+  left: auto;
+  width: clamp(150px, 14vw, 220px);
+  margin: 0;
+  padding: 8px 8px 24px;
+  background: #f1eee8;
+  box-shadow: 12px 18px 36px rgba(0, 0, 0, 0.6);
+  transform: rotate(5deg);
+  animation: polaroid-float 5s ease-in-out infinite;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.portrait-polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 58% 50%;
+  filter: contrast(1.05) saturate(0.85);
+}
+
+.portrait-polaroid figcaption {
+  padding: 8px 3px 0;
+  color: #141116;
+  font: 8px 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+}
+
+.portrait-polaroid:hover {
+  z-index: 15;
+  animation: mario-pop 0.42s steps(4, end) both;
+}
+
+@keyframes polaroid-float {
+  0%, 100% { transform: translateY(0) rotate(5deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@keyframes mario-pop {
+  0% { transform: translateY(0) rotate(5deg) scale(1); }
+  45% { transform: translateY(-36px) rotate(-2deg) scale(1.36); }
+  72% { transform: translateY(-20px) rotate(1deg) scale(1.25); }
+  100% { transform: translateY(-24px) rotate(0deg) scale(1.3); }
+}
+
+/* Mobile Screen Layout: Generous, bold portrait card with no clipping */
+@media (max-width: 768px) {
+  .portrait-polaroid {
+    position: absolute !important;
+    left: auto !important;
+    right: 0 !important;
+    top: -6px !important;
+    bottom: auto !important;
+    width: clamp(105px, 28vw, 135px) !important;
+    padding: 5px 5px 16px !important;
+    margin: 0 !important;
+    transform: rotate(5deg) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8) !important;
+    display: block !important;
+    z-index: 30 !important;
+  }
+  .portrait-polaroid figcaption {
+    font-size: 6.5px !important;
+    padding-top: 3px !important;
+    letter-spacing: 0.05em !important;
+  }
+}

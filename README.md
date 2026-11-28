@@ -1,6 +1,6 @@
 # Aryan Kapil Portfolio
 
-**Robotics, films, design and photography — one portfolio.**
+**Films, design, photography and robotics — one portfolio.**
 
 A personal portfolio for Aryan Kapil, a Robotics & Automation undergraduate and filmmaker. The site brings engineering projects, film notes, artwork, photography and client work together in a burgundy-and-cream visual identity.
 

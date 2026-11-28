@@ -1,0 +1,24 @@
+{
+  "cover": {
+    "src": "/portfolio/chitti-supplied-2.webp",
+    "width": 1800,
+    "height": 962
+  },
+  "details": [
+    {
+      "src": "/portfolio/chitti-supplied-1.webp",
+      "width": 1800,
+      "height": 958
+    },
+    {
+      "src": "/portfolio/chitti-supplied-3.webp",
+      "width": 1800,
+      "height": 962
+    }
+  ],
+  "libraryIds": [
+    "libfile_fa4849c910608191ae4b90bac6224e24",
+    "libfile_56c1dc195cfc8191baaf4b8214ef1d09",
+    "libfile_d561334b6f6c81919174ff283b905e85"
+  ]
+}

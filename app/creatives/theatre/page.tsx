@@ -1,0 +1,6 @@
+import ProjectNavigation from '../../../components/ProjectNavigation';
+import PanningGallery from '../../../components/PanningGallery';
+import media from '../../../content/media.json';
+import notes from '../../../content/theatre.json';
+export const metadata={title:'Theatre'};
+export default function Theatre(){const projects=[{name:'Istri',notes:notes.Istri.writeup,images:[...media.theatre.Istri,{src:'/portfolio/theatre-attached.webp',width:1125,height:563,alt:'Istri play poster'}]},{name:'Rasm',notes:notes.Rasm.writeup,images:media.theatre.Rasm}];return <main id="main" className="creative-section"><a className="back" href="/creatives">Back to Creatives</a><section className="intro listing-intro"><h1>Theatre</h1></section><section className="numbered-list">{projects.map((project,i)=><section className="numbered-entry theatre-project" key={project.name}><div className="entry-copy"><div className="entry-heading"><span className="entry-number">{String(i+1).padStart(2,'0')}</span><h2>{project.name}</h2></div><div className="writeup-placeholder"><h3>Project notes</h3><p>{project.notes||'Write-up to be added by Aryan.'}</p></div></div><div className="entry-gallery"><PanningGallery slides={project.images} label={project.name}/></div></section>)}</section><ProjectNavigation group="creatives" current="/creatives/theatre"/></main>}

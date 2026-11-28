@@ -13,16 +13,16 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#05070a",
+          background: "#780000",
           borderRadius: "6px",
-          border: "2px solid #00f2fe",
-          color: "#c8ff3c",
+          border: "1px solid #f2e8cf",
+          color: "#f2e8cf",
           fontWeight: 900,
-          fontSize: "18px",
-          fontFamily: "monospace",
+          fontSize: "16px",
+          fontFamily: "Arial, sans-serif",
         }}
       >
-        AK
+        AK.
       </div>
     ),
     { ...size }

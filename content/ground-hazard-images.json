@@ -1,0 +1,60 @@
+{
+  "cover": {
+    "src": "/portfolio/ground-hazard-1.webp",
+    "width": 1175,
+    "height": 832,
+    "alt": "Ground-Hazard Detection overview: road-video frame, right-zone assignment and crack label",
+    "source": "C:/Users/arkap/Pictures/Screenshots/Screenshot 2026-11-27 151332.png",
+    "sha256": "66b1873662a0fe1ac1352d82d9bc7547a1300ba64252173a4cbe669608e02a2a"
+  },
+  "slides": [
+    {
+      "src": "/portfolio/ground-hazard-2.webp",
+      "width": 1800,
+      "height": 1012,
+      "alt": "RDD2022-India dataset splits and class imbalance",
+      "source": "C:/Users/arkap/Pictures/Screenshots/Screenshot 2026-11-27 151437.png",
+      "sha256": "8c4db5040070941d9620c4bc2bea49670693402914143347dfe908705389824c"
+    },
+    {
+      "src": "/portfolio/ground-hazard-3.webp",
+      "width": 1800,
+      "height": 1012,
+      "alt": "Ground-Hazard detector GPU training configuration and implementation",
+      "source": "C:/Users/arkap/Pictures/Screenshots/Screenshot 2026-11-27 151427.png",
+      "sha256": "e7f9a15599dd7d5623917cc97cdc794095b0071a3725a409470e3dd971aeffd8"
+    },
+    {
+      "src": "/portfolio/ground-hazard-4.webp",
+      "width": 1800,
+      "height": 1012,
+      "alt": "Ground-Hazard validation performance over 80 epochs",
+      "source": "C:/Users/arkap/Pictures/Screenshots/Screenshot 2026-11-27 151421.png",
+      "sha256": "bf2b1fd8dc408ef3a72c6c0a6a4cb02d8e2d823bf8e9c630db077ca865b8f070"
+    },
+    {
+      "src": "/portfolio/ground-hazard-5.webp",
+      "width": 1800,
+      "height": 1012,
+      "alt": "Ground-Hazard best-checkpoint validation metrics and class-wise results",
+      "source": "C:/Users/arkap/Pictures/Screenshots/Screenshot 2026-11-27 151418.png",
+      "sha256": "e7c517e2782cee6d503f7ec4bec2f66bb1dc73a73c57cf12bdc5700b532c854f"
+    },
+    {
+      "src": "/portfolio/ground-hazard-6.webp",
+      "width": 1800,
+      "height": 1012,
+      "alt": "Ground-Hazard class results and safety limitations",
+      "source": "C:/Users/arkap/Pictures/Screenshots/Screenshot 2026-11-27 151413.png",
+      "sha256": "8c0d2b43f82cef60f062243b51584bad0f910e508a5ce7ece2f806da9356adf9"
+    },
+    {
+      "src": "/portfolio/ground-hazard-7.webp",
+      "width": 1800,
+      "height": 1012,
+      "alt": "Ground-Hazard future evaluation and feedback work",
+      "source": "C:/Users/arkap/Pictures/Screenshots/Screenshot 2026-11-27 151446.png",
+      "sha256": "9a7f27401b46cc116f307713d4f31b37a48b0801957b83942fcb2cedb19c5e47"
+    }
+  ]
+}

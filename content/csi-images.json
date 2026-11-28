@@ -1,0 +1,60 @@
+{
+  "cover": {
+    "src": "/portfolio/csi-sense-1.webp",
+    "width": 1500,
+    "height": 1061,
+    "alt": "CSI Sense proposed experiment: Wi-Fi packets, CSI changes and presence-sensing goals",
+    "source": "C:/Users/arkap/Downloads/CSI Sense - From Packets to Presence.png",
+    "sha256": "f3db4da85869ab6a76345247d0d7f0fc2ce20f21898c7175ebcac99b1954f8fd"
+  },
+  "slides": [
+    {
+      "src": "/portfolio/csi-sense-2.webp",
+      "width": 1722,
+      "height": 787,
+      "alt": "CSI Sense planned versus built: two boards and a laptop-based prototype",
+      "source": "C:/Users/arkap/Pictures/Screenshots/Screenshot 2026-11-27 150628.png",
+      "sha256": "78f353f3d296d96cb82942c6c8fc32d9f55dd4b4011d5baaaf3b59d1245f592f"
+    },
+    {
+      "src": "/portfolio/csi-sense-3.webp",
+      "width": 1540,
+      "height": 777,
+      "alt": "CSI Sense Wi-Fi router, two ESP32 boards and laptop data flow",
+      "source": "C:/Users/arkap/Pictures/Screenshots/Screenshot 2026-11-27 150642.png",
+      "sha256": "66274165be394ac516914b0c387b2e63f04439312c1ddcee215d48ad8b7826fd"
+    },
+    {
+      "src": "/portfolio/csi-sense-4.webp",
+      "width": 1555,
+      "height": 733,
+      "alt": "CSI Sense prototype hardware inventory",
+      "source": "C:/Users/arkap/Pictures/Screenshots/Screenshot 2026-11-27 150655.png",
+      "sha256": "63abc7f085c6d5e05451655f6bd6d66b529f400ea5c68f0cb563c47c23412322"
+    },
+    {
+      "src": "/portfolio/csi-sense-5.webp",
+      "width": 1527,
+      "height": 767,
+      "alt": "CSI Sense simulated room and virtual receivers",
+      "source": "C:/Users/arkap/Pictures/Screenshots/Screenshot 2026-11-27 150718.png",
+      "sha256": "b368a39f2d65b347e69c438c93e43c2aca311c01201d489e8cccd5ec07519418"
+    },
+    {
+      "src": "/portfolio/csi-sense-6.webp",
+      "width": 1482,
+      "height": 675,
+      "alt": "CSI Sense hardware studio waiting for real signals",
+      "source": "C:/Users/arkap/Pictures/Screenshots/Screenshot 2026-11-27 150731.png",
+      "sha256": "aee7472dd691b465ec52c46793079346bdfaf2388bfde6d90e85646d46b84205"
+    },
+    {
+      "src": "/portfolio/csi-sense-7.webp",
+      "width": 1488,
+      "height": 711,
+      "alt": "CSI Sense documented progress and next steps",
+      "source": "C:/Users/arkap/Pictures/Screenshots/Screenshot 2026-11-27 150754.png",
+      "sha256": "707344707d7099092ce56ceb73da4e54bccc6a54780dcd5ce79815a1d5b3bfb9"
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "photography": [
+    {
+      "src": "/portfolio/photography-4ad874f891db9c.webp",
+      "width": 1350,
+      "height": 1800,
+      "source": "DSC01854.JPG",
+      "filename": "DSC01854.JPG",
+      "conversion": "standard image",
+      "sha256": "4ad874f891db9c8b50ead7370d10cff90b7c98c920c24d9d3461f7b4bd1a5818",
+      "bytes": 79806
+    },
+    {
+      "src": "/portfolio/photography-efade778d55863.webp",
+      "width": 1350,
+      "height": 1800,
+      "source": "DSC01913.JPG",
+      "filename": "DSC01913.JPG",
+      "conversion": "standard image",
+      "sha256": "efade778d55863c9f5b11c0ada3989cb87934b9988df78d5013250e73543d305",
+      "bytes": 58306
+    },
+    {
+      "src": "/portfolio/photography-c1636c117dd5bb.webp",
+      "width": 1200,
+      "height": 1800,
+      "source": "DSC01960.JPG",
+      "filename": "DSC01960.JPG",
+      "conversion": "standard image",
+      "sha256": "c1636c117dd5bbb4b9abb9500dd48de430d9fd9e50bb3bff86f0cd9aeabeb5ce",
+      "bytes": 49036
+    },
+    {
+      "src": "/portfolio/photography-5ea31859ffd81a.webp",
+      "width": 1350,
+      "height": 1800,
+      "source": "DSC02007.JPG",
+      "filename": "DSC02007.JPG",
+      "conversion": "standard image",
+      "sha256": "5ea31859ffd81ac00f39cc42a02fbfb6f0d840eaa4ce981cd90ca9dfccc89c27",
+      "bytes": 49864
+    },
+    {
+      "src": "/portfolio/photography-bb85a6a3e82eb3.webp",
+      "width": 1350,
+      "height": 1800,
+      "source": "DSC02010.JPG",
+      "filename": "DSC02010.JPG",
+      "conversion": "standard image",
+      "sha256": "bb85a6a3e82eb3d836fb6b5f2c6a71ec31b5193c68439cb0f5e4c358f9d2f0d6",
+      "bytes": 51682
+    },
+    {
+      "src": "/portfolio/photography-c675275bf34484.webp",
+      "width": 1350,
+      "height": 1800,
+      "source": "DSC02032.JPG",
+      "filename": "DSC02032.JPG",
+      "conversion": "standard image",
+      "sha256": "c675275bf3448426b030132de5f33aeeaa0034c210cef63a90fb1be6e48cbcc7",
+      "bytes": 51424
+    },
+    {
+      "src": "/portfolio/photography-a5dd4262c72a78.webp",
+      "width": 1350,
+      "height": 1800,
+      "source": "DSC02033.JPG",
+      "filename": "DSC02033.JPG",
+      "conversion": "standard image",
+      "sha256": "a5dd4262c72a78e77c1ae817388ba7585f5c1db995b8b56e03da7b249e17c5ec",
+      "bytes": 56744
+    },
+    {
+      "src": "/portfolio/photography-03f54fde9f1492.webp",
+      "width": 1350,
+      "height": 1800,
+      "source": "DSC02073.JPG",
+      "filename": "DSC02073.JPG",
+      "conversion": "standard image",
+      "sha256": "03f54fde9f14920501f67cebcd270cf273ef2f79750d8d4c9f357ac2c9d17471",
+      "bytes": 47622
+    },
+    {
+      "src": "/portfolio/photography-244de45c5c916a.webp",
+      "width": 1350,
+      "height": 1800,
+      "source": "DSC02092.JPG",
+      "filename": "DSC02092.JPG",
+      "conversion": "standard image",
+      "sha256": "244de45c5c916a7102dd2104155def79d83ff63d46369acb4fab350e36156703",
+      "bytes": 65344
+    },
+    {
+      "src": "/portfolio/photography-40582f8c2cc132.webp",
+      "width": 1350,
+      "height": 1800,
+      "source": "DSC02108.JPG",
+      "filename": "DSC02108.JPG",
+      "conversion": "standard image",
+      "sha256": "40582f8c2cc13297e0bf424812f25883c81d7953cf33382d9389de6b947a065b",
+      "bytes": 90822
+    },
+    {
+      "src": "/portfolio/photography-9b496cfaa32e9f.webp",
+      "width": 1800,
+      "height": 1350,
+      "source": "DSC04041.JPG",
+      "filename": "DSC04041.JPG",
+      "conversion": "standard image",
+      "sha256": "9b496cfaa32e9fa907500df6a5e82656e4112201ee39d16d79db29ddd9a4246d",
+      "bytes": 73394
+    },
+    {
+      "src": "/portfolio/photography-7daded9e77ce30.webp",
+      "width": 1800,
+      "height": 1200,
+      "source": "DSCF7477.RAF",
+      "filename": "DSCF7477.RAF",
+      "conversion": "embedded camera JPEG preview",
+      "sha256": "7daded9e77ce305292130ee8ae5ad635c0905b1633ffec56d78bae9b08aee136",
+      "bytes": 106286
+    },
+    {
+      "src": "/portfolio/photography-5cfb71d4ad3900.webp",
+      "width": 1200,
+      "height": 1800,
+      "source": "DSCF7598.RAF",
+      "filename": "DSCF7598.RAF",
+      "conversion": "embedded camera JPEG preview",
+      "sha256": "5cfb71d4ad3900b8b3458baf670e89f87cbb95af9cd2b7df18e3b41bf07c22d9",
+      "bytes": 94118
+    },
+    {
+      "src": "/portfolio/photography-b31e72db94dfd2.webp",
+      "width": 1200,
+      "height": 1800,
+      "source": "DSCF7661.RAF",
+      "filename": "DSCF7661.RAF",
+      "conversion": "embedded camera JPEG preview",
+      "sha256": "b31e72db94dfd25e71388d31c26dad8919096ad6aa1c2234ff67fdafd78b44c5",
+      "bytes": 76692
+    },
+    {
+      "src": "/portfolio/photography-1db388c03bd3d2.webp",
+      "width": 1800,
+      "height": 1200,
+      "source": "DSCF7696.RAF",
+      "filename": "DSCF7696.RAF",
+      "conversion": "embedded camera JPEG preview",
+      "sha256": "1db388c03bd3d2e613267c365a8b6e4a354e4b159c647dee258fd0f1f9440553",
+      "bytes": 83590
+    },
+    {
+      "src": "/portfolio/photography-d6efd6447319a2.webp",
+      "width": 1200,
+      "height": 1800,
+      "source": "DSCF7721.RAF",
+      "filename": "DSCF7721.RAF",
+      "conversion": "embedded camera JPEG preview",
+      "sha256": "d6efd6447319a205fe0a34a21de167fa179de987c30966fd438271635c01a781",
+      "bytes": 86162
+    },
+    {
+      "src": "/portfolio/photography-33d7b76ab79b62.webp",
+      "width": 1200,
+      "height": 1800,
+      "source": "DSCF7800.RAF",
+      "filename": "DSCF7800.RAF",
+      "conversion": "embedded camera JPEG preview",
+      "sha256": "33d7b76ab79b6240993f0b40fb82b45f1bdc379f370ad724185c770726979cb4",
+      "bytes": 128522
+    },
+    {
+      "src": "/portfolio/photography-df5f5c4abc7208.webp",
+      "width": 1200,
+      "height": 1800,
+      "source": "DSCF7937.RAF",
+      "filename": "DSCF7937.RAF",
+      "conversion": "embedded camera JPEG preview",
+      "sha256": "df5f5c4abc72083fac16f0803c5216219fdb21b0fdb4ee94a3125918674350b5",
+      "bytes": 149004
+    },
+    {
+      "src": "/portfolio/photography-2e8951e8f06358.webp",
+      "width": 1200,
+      "height": 1800,
+      "source": "DSCF7965.RAF",
+      "filename": "DSCF7965.RAF",
+      "conversion": "embedded camera JPEG preview",
+      "sha256": "2e8951e8f063582c76697889850ac92ea2163b19f4f51d082f9b52adf74ed339",
+      "bytes": 224904
+    }
+  ],
+  "film": [
+    {
+      "src": "/portfolio/film-613c51052651ef.webp",
+      "width": 607,
+      "height": 1077,
+      "source": "Ditched.png",
+      "filename": "Ditched.png",
+      "conversion": "standard image",
+      "sha256": "613c51052651ef1fd82ef1a3ec8874c7a2bc712bfa0d28e9d8b8b91b204e29ec",
+      "bytes": 112972
+    },
+    {
+      "src": "/portfolio/film-a591910e035569.webp",
+      "width": 1012,
+      "height": 1800,
+      "source": "Ek Kadam Door.PNG",
+      "filename": "Ek Kadam Door.PNG",
+      "conversion": "standard image",
+      "sha256": "a591910e0355691aacd1d2e85bab89cd8cf017a95d9c8d038c2dc72a4ba6fc24",
+      "bytes": 302666
+    },
+    {
+      "src": "/portfolio/film-83b88c4d09701c.webp",
+      "width": 1800,
+      "height": 1011,
+      "source": "Lakeer.png",
+      "filename": "Lakeer.png",
+      "conversion": "standard image",
+      "sha256": "83b88c4d09701ca45669194ade6b6c57191b07c25e8e1e58ccc72d930c9dd5ba",
+      "bytes": 12766
+    },
+    {
+      "src": "/portfolio/film-e2da15cdb3a4a1.webp",
+      "width": 1080,
+      "height": 1350,
+      "source": "Social Anxiety.jpeg",
+      "filename": "Social Anxiety.jpeg",
+      "conversion": "standard image",
+      "sha256": "e2da15cdb3a4a11f74b4d23c061cc156a93cb6d44144d85be7ac0e37eeca3c19",
+      "bytes": 564672
+    }
+  ],
+  "theatre": {
+    "Istri": [
+      {
+        "src": "/portfolio/theatre-6dff2268e188de.webp",
+        "width": 810,
+        "height": 1080,
+        "source": "WhatsApp Image 2026-11-27 at 12.13.49 AM (1).jpeg",
+        "filename": "WhatsApp Image 2026-11-27 at 12.13.49 AM (1).jpeg",
+        "conversion": "standard image",
+        "sha256": "6dff2268e188dee67568e549acc330d13f00d5ea8f488534d4c38ff74b9bf8fb",
+        "bytes": 42160
+      },
+      {
+        "src": "/portfolio/theatre-3034adc2cda3cd.webp",
+        "width": 1179,
+        "height": 684,
+        "source": "WhatsApp Image 2026-11-27 at 12.13.49 AM.jpeg",
+        "filename": "WhatsApp Image 2026-11-27 at 12.13.49 AM.jpeg",
+        "conversion": "standard image",
+        "sha256": "3034adc2cda3cd0f60b7b7cff872b1cd83c773669c354b64ce82cfb0d7e99c04",
+        "bytes": 13610
+      },
+      {
+        "src": "/portfolio/theatre-1dcd1cf56181fc.webp",
+        "width": 1179,
+        "height": 643,
+        "source": "WhatsApp Image 2026-11-27 at 12.13.50 AM.jpeg",
+        "filename": "WhatsApp Image 2026-11-27 at 12.13.50 AM.jpeg",
+        "conversion": "standard image",
+        "sha256": "1dcd1cf56181fc6ce9521405ca21d1bdce2e1102e8a53622d40283197a590e40",
+        "bytes": 31100
+      },
+      {
+        "src": "/portfolio/theatre-0339cc7a291cfb.webp",
+        "width": 576,
+        "height": 1024,
+        "source": "WhatsApp Image 2026-11-27 at 12.13.51 AM (1).jpeg",
+        "filename": "WhatsApp Image 2026-11-27 at 12.13.51 AM (1).jpeg",
+        "conversion": "standard image",
+        "sha256": "0339cc7a291cfb166dcff2da5d7ad7c2936fb01d91e1730863b5535d0518a4b8",
+        "bytes": 26868
+      },
+      {
+        "src": "/portfolio/theatre-8d75912d3b6500.webp",
+        "width": 1024,
+        "height": 576,
+        "source": "WhatsApp Image 2026-11-27 at 12.13.51 AM.jpeg",
+        "filename": "WhatsApp Image 2026-11-27 at 12.13.51 AM.jpeg",
+        "conversion": "standard image",
+        "sha256": "8d75912d3b6500b5e8f3e0da0363c4c354733a5f8be7097185fda3f3b328bd70",
+        "bytes": 26572
+      }
+    ],
+    "Rasm": [
+      {
+        "src": "/portfolio/rasm-srgb-87d15a01b0d9cb.webp",
+        "width": 1800,
+        "height": 1202,
+        "source": "DSC00094.ARW",
+        "filename": "DSC00094.ARW",
+        "conversion": "LibRaw standard sRGB RAW decode, recorded camera white balance; no custom grade",
+        "sha256": "87d15a01b0d9cb4686383426deebe4c3844dd267cdef8b7b49f759a4bdbba6a8",
+        "bytes": 557890
+      },
+      {
+        "src": "/portfolio/rasm-srgb-c05e1a021bedea.webp",
+        "width": 1800,
+        "height": 1202,
+        "source": "DSC09816.ARW",
+        "filename": "DSC09816.ARW",
+        "conversion": "LibRaw standard sRGB RAW decode, recorded camera white balance; no custom grade",
+        "sha256": "c05e1a021bedea4250dda6e6f8911e07b09c7117582ea584948f14ae59155b38",
+        "bytes": 323648
+      },
+      {
+        "src": "/portfolio/rasm-srgb-671b5efc734192.webp",
+        "width": 1800,
+        "height": 1202,
+        "source": "DSC09817.ARW",
+        "filename": "DSC09817.ARW",
+        "conversion": "LibRaw standard sRGB RAW decode, recorded camera white balance; no custom grade",
+        "sha256": "671b5efc734192b10df1130f20abf6774aa4f4fe4896defb3f0c4b6f65967758",
+        "bytes": 324056
+      },
+      {
+        "src": "/portfolio/rasm-srgb-5cf8fce985e43c.webp",
+        "width": 1202,
+        "height": 1800,
+        "source": "DSC09919.ARW",
+        "filename": "DSC09919.ARW",
+        "conversion": "LibRaw standard sRGB RAW decode, recorded camera white balance; no custom grade",
+        "sha256": "5cf8fce985e43cf99b74dffd04dca6717b960ea80ec6a900363499b692bb6041",
+        "bytes": 208490
+      },
+      {
+        "src": "/portfolio/rasm-srgb-65c4dc6363c85b.webp",
+        "width": 1800,
+        "height": 1202,
+        "source": "DSC09957.ARW",
+        "filename": "DSC09957.ARW",
+        "conversion": "LibRaw standard sRGB RAW decode, recorded camera white balance; no custom grade",
+        "sha256": "65c4dc6363c85b68a10dc90bd5ee372e44f81824606c02c21d8f1f1e5d3c7f4c",
+        "bytes": 431076
+      },
+      {
+        "src": "/portfolio/rasm-srgb-cb7ff4cdc7cdc4.webp",
+        "width": 1800,
+        "height": 1202,
+        "source": "DSC09980.ARW",
+        "filename": "DSC09980.ARW",
+        "conversion": "LibRaw standard sRGB RAW decode, recorded camera white balance; no custom grade",
+        "sha256": "cb7ff4cdc7cdc4ac7a998928dd5d33d5a264f082147dcd5d075095e05731ed28",
+        "bytes": 595694
+      }
+    ]
+  },
+  "duplicates": [],
+  "unsupported": [],
+  "errors": []
+}

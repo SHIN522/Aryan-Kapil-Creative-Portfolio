@@ -391,3 +391,34 @@ body>main.creative-section .intro h1 em{font-style:normal}
 @media(prefers-reduced-motion:reduce){.neighbour-circle,.neighbour-circle::after{transition:none}.project-neighbour:hover .neighbour-circle::after,.project-neighbour:focus-visible .neighbour-circle::after{animation:none}.project-neighbour:hover .neighbour-circle,.project-neighbour:focus-visible .neighbour-circle{transform:none}}
 
 .brand-monogram{display:block}
+/* Morph between natural photo proportions. */
+.panning-gallery.morphing-gallery,.robotics-project-gallery .panning-gallery.morphing-gallery{background:transparent;box-shadow:none}
+.morph-photo-viewport{width:100%;position:relative;display:flex;align-items:center;justify-content:center;transition:height .58s cubic-bezier(.22,1,.36,1);min-width:0}
+.morph-photo-viewport.fullscreen-morph{height:100%;min-height:0}
+.morph-photo{position:relative;flex:none;overflow:hidden;background:transparent;box-shadow:0 12px 32px rgba(40,18,12,.25),0 2px 7px rgba(40,18,12,.12);transition:width .58s cubic-bezier(.22,1,.36,1),height .58s cubic-bezier(.22,1,.36,1);isolation:isolate}
+.morph-photo.on-black{background:#000}
+.morph-photo img.morph-image{object-fit:contain;display:block;max-width:none;max-height:none;box-shadow:none}
+.morph-image-in{animation:morph-image-in .58s ease both}
+.morph-image-out{animation:morph-image-out .58s ease both}
+@keyframes morph-image-in{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+@keyframes morph-image-out{from{opacity:1}to{opacity:0}}
+.morph-photo .gallery-toggle,.morph-photo .gallery-dots{z-index:4}
+.image-viewer-frame>.morph-photo-viewport{height:100%}
+.image-viewer .morph-photo{box-shadow:0 18px 55px #0008}
+@media(prefers-reduced-motion:reduce){.morph-photo-viewport,.morph-photo{transition:none}.morph-image-in,.morph-image-out{animation:none}.morph-image-out{opacity:0}}
+/* Soft blurred fill for the inline photographic galleries. */
+.morph-backdrop{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:#f2e8cf}
+.morph-photo .morph-backdrop-image{object-fit:cover;filter:blur(26px);opacity:.38;transform:scale(1.18)}
+.morph-photo>.morph-image{z-index:1}
+.morph-photo-viewport{transition:height .9s cubic-bezier(.4,0,.2,1)}
+.morph-photo{transition:width .9s cubic-bezier(.4,0,.2,1),height .9s cubic-bezier(.4,0,.2,1)}
+.morph-image-in,.morph-image-out{animation-duration:.9s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+.morph-backdrop .morph-image-in{animation-name:morph-backdrop-in}
+.morph-backdrop .morph-image-out{animation-name:morph-backdrop-out}
+@keyframes morph-backdrop-in{from{opacity:0}to{opacity:.38}}
+@keyframes morph-backdrop-out{from{opacity:.38}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.morph-photo-viewport,.morph-photo{transition:none}.morph-image-in,.morph-image-out{animation:none}.morph-image-out{opacity:0}}
+
+.name-landing .landing-side-links .landing-showreel{left:50%;bottom:12%;translate:-50% 0;--side-shift:0;animation-delay:1.5s}
+@media(max-width:650px){.name-landing .landing-side-links .landing-showreel{bottom:10%}}
+@media(prefers-reduced-motion:reduce){.name-landing .landing-side-links .landing-showreel{animation:none}}

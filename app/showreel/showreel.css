@@ -1,0 +1,93 @@
+body > main.reel-page {
+  max-width: none;
+  padding-block: clamp(48px, 7vh, 100px) clamp(48px, 8vh, 100px);
+  padding-inline: clamp(24px, 6vw, 110px);
+}
+
+.reel-masthead, .reel-figure {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.reel-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px 24px;
+  margin-bottom: clamp(20px, 4vw, 40px);
+  color: #780000;
+}
+
+.reel-masthead h1 {
+  margin: 0;
+  font: 400 clamp(58px, 8vw, 126px)/.9 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.085em;
+}
+
+.reel-masthead p, .reel-figure figcaption {
+  font-size: clamp(11px, 1.2vw, 14px);
+  letter-spacing: .07em;
+}
+
+.reel-masthead p {
+  margin: 0 0 .22em;
+}
+
+.reel-figure {
+  margin-block: 0;
+}
+
+.reel-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #180d13;
+  box-shadow: 0 12px 35px #410c172f, 0 1px 0 1px #6d30334d;
+}
+
+.reel-player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.reel-play {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: clamp(54px, 7vw, 84px);
+  aspect-ratio: 1;
+  border: 1px solid #f4e8ceaa;
+  border-radius: 50%;
+  color: #f4e8ce;
+  background: #29131bcc;
+  box-shadow: 0 6px 24px #13081055;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: scale .22s ease, background-color .22s ease;
+}
+
+.reel-play:hover { scale: 1.08; background-color: #780000; }
+.reel-play:focus-visible { outline: 2px solid #f4e8ce; outline-offset: 5px; }
+.reel-play-error { position: absolute; inset: auto 12px 42px; text-align: center; color: white; background: #29131b; padding: 8px; }
+
+.reel-figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #78000045;
+  color: #5c2425;
+}
+
+@media (max-width: 650px) {
+  body > main.reel-page { padding: 46px 20px 100px; }
+  .reel-masthead { align-items: start; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-play { transition: none; }
+}
